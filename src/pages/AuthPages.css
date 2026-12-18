@@ -1,0 +1,163 @@
+/* Shared styles for Login and Signup */
+
+.auth-layout {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(8, 118, 209, 0.10), transparent 38%),
+    radial-gradient(circle at 92% 92%, rgba(8, 118, 209, 0.08), transparent 40%),
+    var(--bg);
+}
+
+.auth-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 20px;
+}
+
+.auth-back {
+  align-self: center;
+  width: 100%;
+  max-width: 500px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.auth-back:hover { color: var(--primary); }
+
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 20px 60px rgba(8, 60, 110, 0.10);
+  padding: 30px 32px 28px;
+}
+
+.auth-page-footer { color: var(--muted); font-size: 12px; text-align: center; }
+
+.auth-brand { display: flex; justify-content: center; margin-bottom: 24px; }
+.auth-brand img { display: block; width: 150px; height: auto; max-height: 100px; object-fit: contain; }
+
+/* Tabs */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  background: #f5f6f8;
+  border-radius: 10px;
+  margin-bottom: 26px;
+}
+.auth-tab {
+  display: flex; justify-content: center; align-items: center;
+  min-height: 46px; border-radius: 8px;
+  color: #252525; font-size: 15px; font-weight: 600;
+  transition: all 0.2s ease;
+}
+.auth-tab.active { background: var(--primary); color: #fff; box-shadow: 0 3px 8px rgba(0, 91, 180, 0.18); }
+.auth-tab:not(.active):hover { background: #e9edf2; }
+
+/* Heading */
+.auth-heading { margin-bottom: 24px; }
+.auth-heading h2 { font-size: 28px; font-weight: 800; margin: 0 0 8px; color: #111; letter-spacing: -0.8px; }
+.auth-heading p { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0; }
+
+/* Fields */
+.auth-field { margin-bottom: 20px; }
+.auth-field label { display: block; font-size: 14px; font-weight: 700; color: #25352b; margin-bottom: 8px; }
+.required-star { color: #dc2626; margin-left: 4px; }
+
+.auth-input {
+  display: block; width: 100%; height: 54px; padding: 0 15px;
+  border: 1px solid #dce6df; border-radius: 10px; outline: none;
+  background: #fbfdfb; color: #222; font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.auth-input::placeholder { color: #a0aaa3; font-size: 14px; }
+.auth-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(8, 118, 209, 0.10); }
+.auth-input:disabled { background: #f1f5f2; cursor: not-allowed; opacity: 0.8; }
+
+.auth-phone {
+  display: flex; align-items: center; width: 100%; height: 54px;
+  border: 1px solid #dce6df; border-radius: 10px; overflow: hidden; background: #fbfdfb;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.auth-phone:focus-within { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(8, 118, 209, 0.10); }
+.auth-phone-prefix {
+  display: flex; align-items: center; height: 100%; padding: 0 14px;
+  background: #f5f8f6; border-right: 1px solid #e0e7e2;
+  color: #34443a; font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.auth-phone input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; padding: 0 14px;
+  background: transparent; color: #222; font-size: 15px;
+}
+.auth-phone input:disabled { background: #f1f5f2; cursor: not-allowed; }
+
+.auth-otp { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 8px; }
+.auth-otp::placeholder { letter-spacing: 1px; font-size: 14px; font-weight: 400; }
+
+.auth-help { display: block; margin-top: 7px; color: #7b857e; font-size: 12px; line-height: 1.5; }
+
+/* Messages */
+.auth-error, .auth-success {
+  padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; margin: 0 0 16px;
+}
+.auth-error { color: var(--danger); background: #fff1f0; border: 1px solid #ffd7d2; }
+.auth-success { color: #17643e; background: #edf8f0; border: 1px solid #cdebd6; }
+.auth-error a { color: var(--primary); font-weight: 700; text-decoration: underline; }
+
+.dev-otp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin: -4px 0 16px; padding: 11px 14px; border-radius: 10px;
+  background: #fff8e6; border: 1px dashed #f0c968; color: #7a5b00; font-size: 12px; font-weight: 600;
+}
+.dev-otp strong { font-size: 18px; letter-spacing: 4px; color: #4d3900; }
+
+/* Buttons */
+.auth-submit {
+  width: 100%; min-height: 54px; border: 0; border-radius: 10px;
+  background: var(--primary); color: #fff; font-size: 16px; font-weight: 700;
+  display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+  transition: 0.2s ease; margin-top: 4px;
+}
+.auth-submit:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+
+.auth-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.auth-link-btn {
+  border: 0; background: transparent; color: var(--primary); font-size: 13px; font-weight: 700; padding: 6px 0;
+}
+.auth-link-btn:hover:not(:disabled) { text-decoration: underline; }
+.auth-link-btn.muted-btn { color: #555; }
+
+.auth-security {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 22px; color: var(--muted); font-size: 12px;
+}
+.auth-footer { margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.auth-footer a { color: var(--primary); font-weight: 700; margin-left: 6px; }
+
+@media (max-width: 600px) {
+  .auth-main { justify-content: flex-start; padding: 20px 14px 28px; }
+  .auth-card { padding: 22px 18px 22px; border-radius: 18px; }
+  .auth-brand img { width: 125px; }
+  .auth-heading h2 { font-size: 24px; }
+  .auth-tab { min-height: 44px; font-size: 14px; }
+  .auth-input, .auth-phone { height: 52px; }
+  .auth-input { font-size: 16px; } /* 16px stops iOS zooming into the field */
+  .auth-phone input { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .auth-phone-prefix { padding: 0 9px; font-size: 11px; }
+  .auth-otp { letter-spacing: 5px; }
+}
+
+.auth-optional { color: #8a948d; font-weight: 500; }

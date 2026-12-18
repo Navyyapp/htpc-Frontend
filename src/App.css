@@ -1,0 +1,75 @@
+/* =========================================
+   HPTC SOLAR - GLOBAL STYLES
+   Fonts: DM Sans (text) + Manrope (headings)
+   Colors: HPTC blue #0876d1 on white / #f5f7fa
+========================================= */
+
+:root {
+  --primary: #0876d1;
+  --primary-dark: #0563b2;
+  --primary-light: #e8f3ff;
+  --navy: #233a5c;
+
+  --text: #202b38;
+  --muted: #777777;
+  --border: #e5e7eb;
+  --surface: #ffffff;
+  --bg: #f5f7fa;
+
+  --success: #15803d;
+  --danger: #b42318;
+
+  --font-body: 'DM Sans', Arial, sans-serif;
+  --font-head: 'Manrope', 'DM Sans', Arial, sans-serif;
+
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+
+html { min-width: 320px; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-head); }
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+:focus-visible { outline: 3px solid rgba(8, 118, 209, 0.35); outline-offset: 2px; }
+
+.primary-btn {
+  border: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  transition: 0.2s ease;
+}
+.primary-btn:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+
+.full-width { width: 100%; }
+.muted { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
